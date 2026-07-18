@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const items = (await getCollection('gallery')).sort(
+  (a, b) => a.data.order - b.data.order
+);
+---
+
+<BaseLayout title="GALLERY" description="朱音澪のギャラリー（試作）">
+  <section class="page-hero container">
+    <p class="eyebrow">Gallery</p>
+    <h1>Gallery</h1>
+  </section>
+
+  <section class="section container">
+    <div class="gallery-grid">
+      {
+        items.map((item) => (
+          <figure class="gallery-item reveal">
+            <img src={item.data.image} alt={item.data.title} loading="lazy" width="900" height="1200" />
+            <figcaption>{item.data.title}</figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

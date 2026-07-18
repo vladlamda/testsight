@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const entries = await getCollection('about');
+const about = entries[0]?.data;
+
+if (!about) {
+  throw new Error('ABOUT content is missing. Add src/content/about.md');
+}
+
+function paragraphs(text: string) {
+  return text
+    .trim()
+    .split(/\n\s*\n/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+}
+---
+
+<BaseLayout title="ABOUT" description={about.intro}>
+  <section class="page-hero container">
+    <p class="eyebrow">About</p>
+    <h1>{about.nameJa}</h1>
+    <p class="hero__subtitle" style="margin-top: 0.75rem">{about.nameEn}</p>
+  </section>
+
+  <section class="section container">
+    <div class="profile-grid reveal">
+      <div>
+        <p class="prose" style="color: var(--ink-muted)">{about.intro}</p>
+        <p style="margin-top: 1.5rem; color: var(--accent-soft)">{about.tagline}</p>
+      </div>
+      <aside class="profile-meta">
+        <dl>
+          <div>
+            <dt>Foot size</dt>
+            <dd>{about.footSize}</dd>
+          </div>
+          <div>
+            <dt>Sexuality</dt>
+            <dd>{about.sexuality}</dd>
+          </div>
+          <div>
+            <dt>Likes</dt>
+            <dd>
+              <ul style="margin: 0; padding-left: 1.1rem">
+                {about.likes.map((item) => <li>{item}</li>)}
+              </ul>
+            </dd>
+          </div>
+        </dl>
+      </aside>
+    </div>
+
+    <article class="about-block reveal">
+      <p class="eyebrow">{about.storyTitle}</p>
+      <h2>{about.storyTitle}</h2>
+      <div class="prose">
+        {paragraphs(about.story).map((p) => <p>{p}</p>)}
+      </div>
+    </article>
+
+    <article class="about-block reveal">
+      <p class="eyebrow">{about.philosophyTitle}</p>
+      <h2>{about.philosophyHeadline}</h2>
+      <div class="prose">
+        {paragraphs(about.philosophy).map((p) => <p>{p}</p>)}
+      </div>
+    </article>
+
+    <article class="about-block reveal">
+      <p class="eyebrow">{about.styleTitle}</p>
+      <h2>{about.styleTitle}</h2>
+      <div class="prose">
+        {paragraphs(about.style).map((p) => <p>{p}</p>)}
+      </div>
+    </article>
+  </section>
+</BaseLayout>

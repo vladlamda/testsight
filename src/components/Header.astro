@@ -1,0 +1,29 @@
+---
+const pathname = Astro.url.pathname;
+const links = [
+  { href: '/', label: 'Home' },
+  { href: '/about/', label: 'About' },
+  { href: '/gallery/', label: 'Gallery' },
+  { href: '/news/', label: 'News' },
+];
+
+function isCurrent(href: string) {
+  if (href === '/') return pathname === '/';
+  return pathname.startsWith(href.replace(/\/$/, '')) || pathname === href;
+}
+---
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="/">朱音 澪</a>
+    <nav class="nav" aria-label="メイン">
+      {
+        links.map((link) => (
+          <a href={link.href} aria-current={isCurrent(link.href) ? 'page' : undefined}>
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</header>

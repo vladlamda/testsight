@@ -1,0 +1,61 @@
+backend:
+  name: git-gateway
+  branch: main
+
+local_backend: true
+
+media_folder: public/images/uploads
+public_folder: /images/uploads
+
+locale: ja
+
+collections:
+  - name: about
+    label: ABOUT
+    files:
+      - file: src/content/about.md
+        label: プロフィール
+        name: about
+        fields:
+          - { label: 日本語名, name: nameJa, widget: string }
+          - { label: 英語名, name: nameEn, widget: string }
+          - { label: キャッチコピー, name: tagline, widget: string }
+          - { label: 短い紹介, name: intro, widget: text }
+          - { label: 足のサイズ, name: footSize, widget: string }
+          - { label: セクシュアリティ, name: sexuality, widget: string }
+          - label: 好きなもの
+            name: likes
+            widget: list
+            allow_add: true
+          - { label: Story見出し, name: storyTitle, widget: string }
+          - { label: My Story, name: story, widget: markdown }
+          - { label: Philosophy見出し, name: philosophyTitle, widget: string }
+          - { label: Philosophyサブ見出し, name: philosophyHeadline, widget: string }
+          - { label: Philosophy本文, name: philosophy, widget: markdown }
+          - { label: Style見出し, name: styleTitle, widget: string }
+          - { label: Style本文, name: style, widget: markdown }
+
+  - name: news
+    label: お知らせ
+    folder: src/content/news
+    create: true
+    slug: "{{slug}}"
+    extension: md
+    fields:
+      - { label: タイトル, name: title, widget: string }
+      - { label: 日付, name: date, widget: datetime, date_format: YYYY-MM-DD, time_format: false }
+      - { label: 要約, name: summary, widget: text }
+      - { label: 下書き, name: draft, widget: boolean, default: false }
+      - { label: 本文, name: body, widget: markdown }
+
+  - name: gallery
+    label: ギャラリー
+    folder: src/content/gallery
+    create: true
+    slug: "{{slug}}"
+    extension: md
+    fields:
+      - { label: タイトル, name: title, widget: string }
+      - { label: 画像, name: image, widget: image }
+      - { label: 表示順, name: order, widget: number, value_type: int, default: 0 }
+      - { label: 本文（未使用可）, name: body, widget: markdown, required: false }

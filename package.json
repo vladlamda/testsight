@@ -1,0 +1,22 @@
+{
+  "name": "r18-profile-prototype",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "cms": "npx decap-server"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "R18 profile site prototype for easy content editing",
+  "dependencies": {
+    "astro": "^7.1.1"
+  },
+  "type": "module",
+  "devDependencies": {
+    "decap-server": "^3.9.1"
+  }
+}
