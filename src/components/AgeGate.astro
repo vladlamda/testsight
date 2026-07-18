@@ -16,15 +16,18 @@
     </div>
     <label class="age-gate__remember">
       <input type="checkbox" id="age-remember" />
-      Remember me
+      Remember me（次回以降も省略）
     </label>
   </div>
 </div>
 
 <script is:inline>
   (function () {
+    var KEY = 'mio-age-verified';
     try {
-      if (localStorage.getItem('mio-age-verified') === '1') {
+      var ok =
+        sessionStorage.getItem(KEY) === '1' || localStorage.getItem(KEY) === '1';
+      if (ok) {
         document.getElementById('age-gate')?.setAttribute('hidden', '');
       } else {
         document.body.style.overflow = 'hidden';
@@ -43,6 +46,7 @@
   const remember = document.getElementById('age-remember') as HTMLInputElement | null;
 
   enter?.addEventListener('click', () => {
+    sessionStorage.setItem(KEY, '1');
     if (remember?.checked) localStorage.setItem(KEY, '1');
     gate?.setAttribute('hidden', '');
     document.body.style.overflow = '';
